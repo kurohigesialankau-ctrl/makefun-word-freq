@@ -90,7 +90,6 @@ if (start >= 0) { // final word with no trailing whitespace
       table[o + 1] = len;
       table[o + 2] = 1;
       table[o + 3] = hh;
-      distinct++;
       break;
     }
     if (table[o + 3] === hh && table[o + 1] === len) {
@@ -144,7 +143,9 @@ for (let k = 0; k < m; k++) {
   out += buf.toString("latin1", table[o] - 1, table[o] - 1 + table[o + 1]) + " " + table[o + 2] + "\n";
 }
 
-const outPath = "/output/" + name.replace(/\.in$/, ".out");
+// Revision after local check: slice instead of a regex for the output name
+// (the input always ends in ".in"), one less engine to spin up per run.
+const outPath = "/output/" + name.slice(0, -3) + ".out";
 try {
   writeFileSync(outPath, out);
 } catch {
